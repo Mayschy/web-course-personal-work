@@ -4,69 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Figmaland - Business Landing Page</title>
+    <!-- Подключаем Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url(img/header.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+        .text-gradient {
+            background-color: #2091F9;
+            background-image: linear-gradient(45deg, #2091F9, #36A7D9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pricing-list li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .pricing-list li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232091F9'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+            background-size: contain;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-white text-[#252B42] antialiased">
 
-    <header>
-        <nav>
-            <a href="#">FIGMA LAND</a>
-            <ul>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact">Contact Us</a></li>
+    <!-- Header & Hero Section -->
+    <header class="relative overflow-hidden">
+        <!-- Hero Background -->
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-70"></div>
+
+        <nav class="container mx-auto px-4 py-6 flex items-center justify-between relative z-10">
+            <!-- Logo -->
+            <a href="#" class="text-white text-3xl font-bold rounded-lg px-2">
+                FIGMA LAND
+            </a>
+            
+            <!-- Navigation Links (Hidden on small screens) -->
+            <ul class="hidden md:flex items-center space-x-8">
+                <li><a href="#features" class="text-white hover:text-gray-300 transition-colors duration-300 text-lg">Features</a></li>
+                <li><a href="#pricing" class="text-white hover:text-gray-300 transition-colors duration-300 text-lg">Pricing</a></li>
+                <li><a href="#contact" class="text-white hover:text-gray-300 transition-colors duration-300 text-lg">Contact Us</a></li>
             </ul>
-            <a href="#" class="button">Try For Free</a>
+
+            <!-- Try For Free Button -->
+            <a href="#" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full text-lg shadow-lg">
+                Try For Free
+            </a>
         </nav>
+
+        <!-- Hero Content -->
+        <main class="relative z-10">
+            <section class="container mx-auto px-4 py-20 md:py-48 text-center">
+                <h1 class="text-white text-4xl md:text-7xl font-bold leading-tight mb-4">
+                    The best products start with Figma
+                </h1>
+                <p class="text-white text-lg md:text-2xl max-w-3xl mx-auto mb-8">
+                    Most calendars are designed for teams. Slate is designed for freelancers.
+                </p>
+                <a href="#" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full text-lg shadow-lg">
+                    Try For Free
+                </a>
+            </section>
+        </main>
     </header>
 
-    <main>
-        <section class="hero-section">
-            <h1>The best products start with Figma</h1>
-            <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-            <a href="#" class="button">Try For Free</a>
-        </section>
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-24 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Most calendars are designed for teams.
+            </h2>
+            <p class="text-gray-600 text-lg md:text-2xl max-w-3xl mx-auto mb-16">
+                Slate is designed for freelancers.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Feature Card 1 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <svg class="w-16 h-16 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.93l-4.71-4.71L11 10.93l3.29-3.29 1.42 1.42-3.29 3.29z"/></svg>
+                    <h3 class="text-xl font-semibold mb-2">OpenType features</h3>
+                    <p class="text-gray-500">
+                        Slate helps you see how many more days you need to work to reach your financial goal.
+                    </p>
+                </div>
 
-        <section id="features">
-            <h2>Most calendars are designed for teams.</h2>
-            <div>
-                <div>
-                    <h3>OpenType features</h3>
-                    <p>Slate helps you see how many more days you need to work to reach your financial goal.</p>
+                <!-- Feature Card 2 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <svg class="w-16 h-16 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 18c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zM12 6.5a.5.5 0 100-1 .5.5 0 000 1zm0 2a.5.5 0 100-1 .5.5 0 000 1zm0 2a.5.5 0 100-1 .5.5 0 000 1zm0 2a.5.5 0 100-1 .5.5 0 000 1z"/></svg>
+                    <h3 class="text-xl font-semibold mb-2">Design with real data</h3>
+                    <p class="text-gray-500">
+                        Slate helps you see how many more days you need to work to reach your financial goal.
+                    </p>
                 </div>
-                <div>
-                    <h3>Design with real data</h3>
-                    <p>Slate helps you see how many more days you need to work to reach your financial goal.</p>
+
+                <!-- Feature Card 3 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <svg class="w-16 h-16 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 18c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zM12 8l4 4-4 4-4-4z"/></svg>
+                    <h3 class="text-xl font-semibold mb-2">Fastest way to organize</h3>
+                    <p class="text-gray-500">
+                        Most calendars are designed for teams.
+                    </p>
                 </div>
-                <div>
-                    <h3>Fastest way to organize</h3>
-                    <p>Most calendars are designed for teams.</p>
-                </div>
-                <div>
-                    <h3>Fastest way to take action</h3>
-                    <p>Slate helps you see how many more days you need to work to reach your financial goal.</p>
-                </div>
-                <div>
-                    <h3>Lightning fast prototyping</h3>
-                    <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-                </div>
+
+                
             </div>
-        </section>
+        </div>
+    </section>
+<!-- Feature Card 4 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <svg class="w-16 h-16 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8zM13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7z"/></svg>
+                    <h3 class="text-xl font-semibold mb-2">Fastest way to take action</h3>
+                    <p class="text-gray-500">
+                        Slate helps you see how many more days you need to work to reach your financial goal.
+                    </p>
+                </div>
 
-        <section>
-            <h2>At your fingertips</h2>
-            <h3>Newsletter</h3>
-            <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-            <form>
-                <input type="email" placeholder="Your Email">
-                <button type="submit">Subscribe</button>
+                <!-- Feature Card 5 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <svg class="w-16 h-16 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8zM10.985 6.57l1.98 1.98-4.98 4.98-1.98-1.98z"/></svg>
+                    <h3 class="text-xl font-semibold mb-2">Lightning fast prototyping</h3>
+                    <p class="text-gray-500">
+                        Most calendars are designed for teams. Slate is designed for freelancers.
+                    </p>
+                </div>
+    <!-- Newsletter & Partners Section -->
+    <section class="bg-white py-20 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                At your fingertips
+            </h2>
+            <h3 class="text-2xl md:text-3xl font-semibold mb-2 text-gradient">
+                Newsletter
+            </h3>
+            <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                Most calendars are designed for teams. Slate is designed for freelancers.
+            </p>
+            <form class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 max-w-lg mx-auto mb-4">
+                <input type="email" placeholder="Your Email" class="w-full sm:w-2/3 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                <button type="submit" class="w-full sm:w-1/3 px-6 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full shadow-lg">
+                    Subscribe
+                </button>
             </form>
-            <p>Available exclusivery on Figmaland</p>
-        </section>
+            <p class="text-sm text-gray-500 italic mt-4">Available exclusively on Figmaland</p>
+        </div>
+    </section>
 
-        <section class="partners">
-            <h2>Partners</h2>
-            <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-            <div>
+    <!-- Partners Section -->
+    <section class="bg-gray-50 py-20 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Partners
+            </h2>
+            <p class="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-12">
+                Most calendars are designed for teams. Slate is designed for freelancers.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-12 md:gap-20 text-gray-800 text-3xl md:text-4xl font-bold">
                 <p>Google</p>
                 <p>amazon</p>
                 <p>Microsoft</p>
@@ -74,99 +183,166 @@
                 <p>Dropbox</p>
                 <p>IBM</p>
             </div>
-            <a href="#" class="button">Try For Free</a>
-        </section>
+            <a href="#" class="inline-block mt-12 px-8 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full text-lg shadow-lg">
+                Try For Free
+            </a>
+        </div>
+    </section>
 
-        <section class="testimonials">
-            <h2>Testimonials</h2>
-            <p>Most calendars are designed for team. Slate is designed for freelancers who want a simple way to plan their schedule.</p>
-            <div>
-                <p>Organise somes designer</p>
+    <!-- Testimonials Section -->
+    <section class="bg-white py-20 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Testimonials
+            </h2>
+            <p class="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-12">
+                Most calendars are designed for team. Slate is designed for freelancers who want a simple way to plan their schedule.
+            </p>
+            <!-- Testimonial Card -->
+            <div class="bg-gray-100 p-8 rounded-lg shadow-md max-w-2xl mx-auto mb-8">
+                <p class="text-gray-700 text-lg italic mb-4">
+                    "Organise somes designer"
+                </p>
             </div>
-            <a href="#">More Testimonials</a>
-        </section>
+            <a href="#" class="text-blue-500 hover:underline font-semibold">
+                More Testimonials
+            </a>
+        </div>
+    </section>
 
-        <section id="pricing">
-            <h2>Pricing</h2>
-            <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-            <div>
-                <article>
-                    <h3>FREE</h3>
-                    <p>Organize across all apps by hand</p>
-                    <p><span>0$</span> Per Month</p>
-                    <ul>
+    <!-- Pricing Section -->
+    <section id="pricing" class="bg-white py-20 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Pricing
+            </h2>
+            <p class="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-16">
+                Most calendars are designed for teams. Slate is designed for freelancers.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Free Plan -->
+                <article class="flex flex-col items-center bg-gray-100 p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-3xl font-bold mb-2">FREE</h3>
+                    <p class="text-gray-600 mb-4">Organize across all apps by hand</p>
+                    <p class="text-5xl font-bold text-blue-500 mb-4">
+                        <span class="text-6xl font-extrabold">0$</span>
+                        <span class="text-lg text-gray-500 block">Per Month</span>
+                    </p>
+                    <ul class="pricing-list text-left space-y-2 mb-8 text-gray-600">
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                     </ul>
-                    <a href="#">Order Now</a>
+                    <a href="#" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full text-lg shadow-lg">
+                        Order Now
+                    </a>
                 </article>
-                <article>
-                    <h3>STANDARD</h3>
-                    <p>Organize across all apps by hand</p>
-                    <p><span>10$</span> Per Month</p>
-                    <ul>
+                
+                <!-- Standard Plan -->
+                <article class="flex flex-col items-center bg-blue-500 p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300 text-white transform scale-105">
+                    <h3 class="text-3xl font-bold mb-2">STANDARD</h3>
+                    <p class="text-blue-200 mb-4">Organize across all apps by hand</p>
+                    <p class="text-5xl font-bold mb-4">
+                        <span class="text-6xl font-extrabold">10$</span>
+                        <span class="text-lg text-blue-200 block">Per Month</span>
+                    </p>
+                    <ul class="pricing-list text-left space-y-2 mb-8 text-blue-200">
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                         <li>Pricing Feature</li>
                     </ul>
-                    <a href="#">Order Now</a>
+                    <a href="#" class="px-8 py-3 bg-white hover:bg-gray-100 transition-colors duration-300 text-blue-500 font-semibold rounded-full text-lg shadow-lg">
+                        Order Now
+                    </a>
                 </article>
-                <article>
-                    <h3>BUSINESS</h3>
-                    <p>Organize across all apps by hand</p>
-                    <p><span>99$</span> Per Month</p>
-                    <ul>
-                        <li>Pricing Feature</li>
-                        <li>Pricing Feature</li>
-                        <li>Pricing Feature</li>
-                        <li>Pricing Feature</li>
-                        <li>Pricing Feature</li>
-                    </ul>
-                    <a href="#">Order Now</a>
-                </article>
-            </div>
-        </section>
-    </main>
 
-    <footer>
-        <section>
-            <h2>Contact Us</h2>
-            <p>Most calendars are designed for teams. Slate is designed for freelancers.</p>
-            <form>
-                <input type="text" placeholder="Your Name">
-                <input type="email" placeholder="Your Email">
-                <textarea placeholder="Your Message"></textarea>
-                <button type="submit">Send</button>
-            </form>
-        </section>
-        <section class="contact-info">
-            <div>
-                <h3>Contact Us</h3>
-                <address>
-                    <p>6386 Spring St undefined Anchorage. Georgia 12473 United States</p>
-                    <p>(843) 555-0130</p>
-                    <p><a href="mailto:willie.jennings@example.com">willie.jennings@example.com</a></p>
-                </address>
-                <nav>
-                    <a href="#">in</a>
-                </nav>
+                <!-- Business Plan -->
+                <article class="flex flex-col items-center bg-gray-100 p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-3xl font-bold mb-2">BUSINESS</h3>
+                    <p class="text-gray-600 mb-4">Organize across all apps by hand</p>
+                    <p class="text-5xl font-bold text-blue-500 mb-4">
+                        <span class="text-6xl font-extrabold">99$</span>
+                        <span class="text-lg text-gray-500 block">Per Month</span>
+                    </p>
+                    <ul class="pricing-list text-left space-y-2 mb-8 text-gray-600">
+                        <li>Pricing Feature</li>
+                        <li>Pricing Feature</li>
+                        <li>Pricing Feature</li>
+                        <li>Pricing Feature</li>
+                        <li>Pricing Feature</li>
+                    </ul>
+                    <a href="#" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full text-lg shadow-lg">
+                        Order Now
+                    </a>
+                </article>
             </div>
-            <div>
-                <address>
-                    <p>7480 Mockingbird Hill undefined</p>
-                    <p>(239) 555-0108</p>
-                </address>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-20 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+                    <p class="text-gray-400 mb-6">Most calendars are designed for teams. Slate is designed for freelancers.</p>
+                    <form class="flex flex-col space-y-4">
+                        <input type="text" placeholder="Your Name" class="px-4 py-3 bg-gray-800 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="email" placeholder="Your Email" class="px-4 py-3 bg-gray-800 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <textarea placeholder="Your Message" rows="4" class="px-4 py-3 bg-gray-800 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <button type="submit" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 transition-colors duration-300 text-white font-semibold rounded-full shadow-lg">
+                            Send
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="flex flex-col space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Contact Info</h3>
+                        <address class="not-italic text-gray-400 space-y-2">
+                            <p>6386 Spring St undefined Anchorage. Georgia 12473 United States</p>
+                            <p>(843) 555-0130</p>
+                            <a href="mailto:willie.jennings@example.com" class="hover:underline">willie.jennings@example.com</a>
+                        </address>
+                        <div class="flex space-x-4 mt-4">
+                            <!-- Social Media Icons (SVGs) -->
+                            <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 01-12 0v-.5a6 6 0 0112 0zM22 6c0-1.104-.896-2-2-2h-3.963a2 2 0 00-1.92-1.464 2 2 0 00-1.92 1.464H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-3.963a2 2 0 001.464-1.92 2 2 0 00-1.464-1.92V6z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10c5.514 0 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-4-9h2v4h-2v-4zm5-2c-.552 0-1 .448-1 1s.448 1 1 1h4c.552 0 1-.448 1-1s-.448-1-1-1h-4zm0 2h4c.552 0 1-.448 1-1s-.448-1-1-1h-4zm0 2h4c.552 0 1-.448 1-1s-.448-1-1-1h-4z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10c5.514 0 10-4.486 10-10S17.514 2 12 2zm4 12h-3v-4h3v-2h-3v-2h-2v2h-2v2h2v4h-3v2h8v-2zm-3-6h-2v-2h2v2zm0 2h-2v-2h2v2z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Us -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">About Us</h3>
+                    <p class="text-gray-400">
+                        Most calendars are designed for teams. Slate is designed for freelancers.
+                    </p>
+                    <address class="not-italic text-gray-400 mt-4 space-y-2">
+                        <p>7480 Mockingbird Hill undefined</p>
+                        <p>(239) 555-0108</p>
+                    </address>
+                </div>
             </div>
-            <div>
-                <h3>About Us</h3>
+
+            <!-- Copyright -->
+            <div class="mt-16 text-center text-gray-400">
+                <p>© 2025 Figmaland. All rights reserved.</p>
             </div>
-        </section>
-        <p>© 2025 Figmaland..</p>
+        </div>
     </footer>
 
 </body>
